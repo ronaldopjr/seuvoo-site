@@ -1,0 +1,453 @@
+/* Seu Voo · Atlas. Cores, medidas e fontes locais. */
+:root{
+  color-scheme:light;
+  --fundo:#f4f6fa;
+  --papel:#ffffff;
+  --tinta:#14213c;
+  --sec:#47556b;
+  --acao:#2347b6;
+  --lavado:#ecf1fb;
+  --borda:#d4dce9;
+  --controle:#748298;
+  --amarelo:#fff3c9;
+  --alerta:#644600;
+  --verde:#176044;
+  --verde-claro:#e1f3e8;
+  --foco:#984508;
+  --inverso:#ffffff;
+  --marca:#2347b6;
+  --perigo:#a8261b;
+  --s1:.5rem; --s2:1rem; --s6:2rem;
+  --raio:1rem; --raio-p:.55rem;
+  --sombra:0 8px 26px -15px rgb(15 32 75 / .24);
+  --fonte:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --editorial:Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --fundo:#10151f; --papel:#192130; --tinta:#f0f4ff; --sec:#bfcbdf;
+  --acao:#a8bdff; --lavado:#222f47; --borda:#39465c; --controle:#8e9eb7;
+  --amarelo:#322a16; --alerta:#ffdc87; --verde:#9ae5bd; --verde-claro:#183a2b; --foco:#ffce70;
+  --inverso:#102249; --marca:#ffffff; --perigo:#ffb4a9;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#10151f; --papel:#192130; --tinta:#f0f4ff; --sec:#bfcbdf;
+  --acao:#a8bdff; --lavado:#222f47; --borda:#39465c; --controle:#8e9eb7;
+  --amarelo:#322a16; --alerta:#ffdc87; --verde:#9ae5bd; --verde-claro:#183a2b; --foco:#ffce70;
+  --inverso:#102249; --marca:#ffffff; --perigo:#ffb4a9;
+}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; font:1rem/1.5 var(--fonte); background:var(--fundo); color:var(--tinta)}
+a{color:var(--acao); text-underline-offset:.18em}
+a:hover{text-decoration:underline; text-decoration-thickness:.11em}
+:focus-visible{outline:3px solid var(--foco); outline-offset:2px}
+.sr,.pular:not(:focus){position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.pular:focus{position:absolute; inset:.5rem auto auto .5rem; z-index:9; padding:.6rem; background:var(--papel)}
+.largura{width:min(100%,80rem); margin-inline:auto; padding-inline:clamp(1rem,4vw,3.5rem)}
+.topo{background:var(--papel); border-bottom:1px solid var(--borda)}
+.cabecalho,.marca,.menu,.rota-bilhete,.barra-rodape,.percurso{display:flex; align-items:center}
+.cabecalho{min-height:4.35rem; justify-content:space-between; gap:var(--s6)}
+.marca{flex:none; color:var(--marca); text-decoration:none}
+.marca svg{display:block; width:auto; height:2.9rem}
+.menu{min-width:0; gap:.2rem; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin}
+.menu a{display:inline-flex; align-items:center; flex:none; min-height:44px; padding:.5rem .8rem; color:var(--sec); text-decoration:none; font-size:.93rem; font-weight:600}
+.menu a[aria-current]{color:var(--acao); background:var(--lavado); border-radius:2rem}
+.menu a:focus-visible{outline-offset:-3px}
+main{padding-block:clamp(1rem,3.4vw,3rem) 3rem}
+h1,h2,h3{line-height:1.1; letter-spacing:-.045em; text-wrap:pretty}
+h1{font-size:clamp(2.2rem,4.5vw,4.2rem); margin:.5rem 0}
+h2{font-size:clamp(1.45rem,2.4vw,2rem); margin:2rem 0 1rem}
+h3{font-size:1.1rem}
+h2 a{color:inherit}
+.intro,.atualizado,.trilha,.vazio,.conferir,.rodape{color:var(--sec)}
+.trilha,.atualizado,.conferir,.rodape{font-size:.875rem}
+.trilha{margin-block-end:1rem}
+.capa{display:grid; grid-template-columns:1fr minmax(20rem,.91fr); grid-template-areas:"texto bilhete" "busca busca"; gap:clamp(1rem,2vw,2rem) clamp(1rem,5vw,5rem); align-items:center}
+.apresentacao{grid-area:texto}
+.apresentacao h1{margin:0; font-size:clamp(2.8rem,5.6vw,5rem); line-height:.95; letter-spacing:-.067em}
+.apresentacao h1 em{display:block; color:var(--acao); font:italic 1.08em/.99 var(--editorial); letter-spacing:-.065em}
+.apresentacao .intro{margin:.8rem 0 .6rem; font-size:clamp(1rem,1.5vw,1.15rem)}
+.atualizado{margin:.6rem 0 0}
+.capa .atualizado{display:flex; align-items:center; gap:.45rem}
+.relogio{flex:none; position:relative; width:.9rem; height:.9rem; border:1.5px solid currentColor; border-radius:50%}
+.relogio::after{content:""; position:absolute; left:42%; top:19%; width:23%; height:34%; border:solid currentColor; border-width:0 0 1px 1px}
+/* Bilhete e globo vetorial formados só por bordas de CSS. */
+.bilhete{grid-area:bilhete; isolation:isolate; min-width:0; background:var(--papel); border-radius:1.15rem; box-shadow:var(--sombra)}
+.face{min-height:9.5rem; position:relative; overflow:hidden; isolation:isolate; padding:1.05rem 1.5rem 1rem; background:linear-gradient(115deg,#172e73 0%,#2749b4 65%,#284dba); color:#fff; border-radius:1.15rem 1.15rem 0 0}
+.face p,.canhoto p{margin:0}
+.face .chamada{color:#def1aa; font-size:.81rem; font-weight:700}
+.face h2{max-width:71%; margin:.35rem 0 .55rem; font:650 clamp(1.5rem,2.5vw,2.15rem)/1.08 var(--fonte); letter-spacing:-.055em}
+.rota-bilhete{gap:.45rem; font-size:.875rem; font-weight:650; letter-spacing:.09em}
+.percurso{gap:.1rem}
+.percurso::before,.percurso::after{content:""; width:1.2rem; border-top:1px dashed #b4c6ff}
+.percurso i{font-style:normal; transform:rotate(4deg)}
+.globo{pointer-events:none; position:absolute; z-index:-1; width:8.5rem; aspect-ratio:1; right:1.25rem; top:.5rem; border-radius:50%; border:1px solid #a8c9ff; overflow:hidden; transform:rotate(-24deg); background:radial-gradient(ellipse at 80% 12%,#7ba6ee 0%,#4873cd 42%,#2f55b1 76%)}
+.globo i,.globo b{position:absolute; inset:-1% auto -1% 50%; transform:translateX(-50%); width:35%; border:1px solid rgb(202 224 255 / .65); border-radius:50%}
+.globo i:nth-child(2){width:69%}
+.globo i:nth-child(3){width:91%}
+.globo b{inset:auto -5%; width:110%; height:29%; transform:none}
+.globo b:nth-of-type(1){top:1%}
+.globo b:nth-of-type(2){top:22%}
+.globo b:nth-of-type(3){top:45%}
+.globo b:nth-of-type(4){top:69%}
+.face::after{content:""; position:absolute; top:18%; right:.65rem; width:1.5rem; height:1.6rem; background:#e1fa9d; transform:rotate(47deg); clip-path:polygon(47% 0,57% 4%,59% 37%,99% 61%,99% 70%,58% 57%,55% 85%,68% 94%,68% 100%,50% 94%,29% 100%,29% 94%,43% 84%,41% 57%,0 70%,1% 62%,41% 37%)}
+.arco{position:absolute; z-index:-1; right:.05rem; top:32%; width:11.4rem; height:3.8rem; border-radius:50%; border:2px solid #e1fa9d; border-top-color:transparent; transform:rotate(-29deg)}
+.canhoto{position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1rem; padding:.65rem 1.5rem .8rem; border:1px solid var(--borda); border-top:1px dashed var(--controle); border-radius:0 0 1.15rem 1.15rem}
+.canhoto::before,.canhoto::after{content:""; position:absolute; width:.95rem; height:.95rem; border-radius:50%; background:var(--fundo); top:-.5rem}
+.canhoto::before{left:-.5rem} .canhoto::after{right:-.5rem}
+.preco{font-size:1rem; font-weight:650}
+.preco strong{font-size:clamp(1.8rem,3.2vw,2.6rem); line-height:1.2; letter-spacing:-.065em; font-variant-numeric:tabular-nums}
+.detalhe{color:var(--sec); font-size:.8rem; text-align:end}
+.detalhe time{display:block}
+/* O HTML publica os campos e todas as ofertas. O JS habilita a busca. */
+.barra{grid-area:busca; padding:clamp(.9rem,1.7vw,1.35rem); background:var(--papel); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:var(--sombra)}
+.barra h2{font-size:1.28rem; margin:0 0 .75rem}
+.filtros,.aguarde-link{display:none}
+:is(.com-js,.pronto) .filtros{display:block}
+:is(.com-js,.pronto) [data-base-filtros]{display:none}
+.principais,.campos{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:.75rem; align-items:end}
+.campos{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); margin-top:.6rem}
+.filtros label{display:grid; min-width:0; gap:.23rem; color:var(--sec); font-size:.84rem; font-weight:650}
+select,input,button,.botao{font:inherit; min-height:44px}
+.filtros :is(select,input),.cal-duracao select{min-width:0; width:100%; font-size:1rem; font-weight:500; color:var(--tinta); background-color:var(--papel); border:1px solid var(--controle); border-radius:var(--raio-p); padding:.42rem .64rem}
+.filtros select,.cal-duracao select{appearance:none; padding-right:1.8rem; background-image:linear-gradient(45deg,transparent 50%,var(--sec) 50%),linear-gradient(135deg,var(--sec) 50%,transparent 50%); background-position:right .91rem center,right .66rem center; background-size:.26rem .26rem; background-repeat:no-repeat}
+button,.botao{cursor:pointer; color:var(--acao); background:var(--papel); border:1px solid var(--borda); border-radius:var(--raio-p); padding:.48rem .85rem; font-weight:650}
+.botao{display:inline-flex; align-items:center; text-decoration:none}
+button[type="submit"]{color:var(--inverso); background:var(--acao); border-color:var(--acao); padding-inline:1.25rem}
+button:hover,.botao:hover{box-shadow:inset 0 0 0 1px currentColor}
+.barra-rodape{justify-content:space-between; gap:var(--s1); margin-top:.3rem; align-items:start}
+.barra-rodape details{flex:1}
+summary{cursor:pointer; min-height:44px; align-content:center; font-weight:650; font-size:.88rem; color:var(--acao)}
+[data-limpar]{font-size:.85rem; border:0; padding-inline:.4rem; text-decoration:underline; text-underline-offset:.18em}
+.situacao,.barra-base{margin:0; font-size:.875rem; color:var(--sec)}
+[data-ativos]:not(:empty){display:block; font-size:.88rem; color:var(--acao); margin-bottom:.3rem}
+.aviso{background:var(--amarelo); color:var(--alerta); border-radius:var(--raio-p); margin-block:.85rem 1rem; padding:.6rem .9rem; font-size:.9rem}
+html[data-consulta] #resultados{visibility:hidden}
+html[data-consulta] .aguarde-link{display:block}
+html[data-consulta] [data-status]{display:none}
+/* Comparação densa no desktop. Pontos e datas usam algarismos tabulares. */
+.grupo{margin-block:1.4rem; min-width:0}
+.grupo > :is(h2,h3){margin:0 0 .85rem}
+.tabela,.casadas,.lista-destinos li,.lista-dicas li,.exterior{border:1px solid var(--borda); border-radius:var(--raio); background:var(--papel)}
+.tabela table{width:100%; border-spacing:0}
+.tabela :is(td,th){text-align:left; padding:.65rem .75rem; overflow-wrap:anywhere}
+.tabela th{background:var(--lavado); font-size:.82rem; color:var(--sec)}
+.tabela th:first-child{border-start-start-radius:var(--raio)}
+.tabela th:last-child{border-start-end-radius:var(--raio)}
+.tabela td.pontos,.cia{white-space:nowrap}
+.tabela td{border-top:1px solid var(--borda); font-size:.92rem}
+.tabela tr:hover td,.tabela tr:focus-within td{background:var(--lavado)}
+.pontos,.total,.datas,.visto{font-variant-numeric:tabular-nums}
+.pontos b,.total b{font-size:1.22rem; letter-spacing:-.045em}
+.unidade,.datas em,.visto,.cod{font-size:.82rem; color:var(--sec)}
+.cod{font-weight:650}
+.selo{display:inline-block; border:1px solid var(--verde); color:var(--verde); font-size:.76rem; font-weight:650; border-radius:1rem; padding:0 .4rem}
+.datas > span,.visto span,.visto small,.casadas small{display:block}
+.datas em{font-style:normal}
+.datas time{white-space:nowrap}
+.visto small{font-size:inherit}
+.visto.velho small{color:var(--alerta)}
+.cia{display:inline-flex; align-items:center; min-height:44px; font-size:.88rem; font-weight:650}
+[data-mais]{margin-top:.6rem}
+.casadas,.lista-destinos,.lista-dicas,.exterior ul{list-style:none; margin:0; padding:0}
+.casadas li{display:grid; grid-template-columns:1fr 1fr; gap:.4rem; padding:.9rem}
+.casadas li+li,.exterior li+li{border-top:1px solid var(--borda)}
+.casadas .total{text-align:end}
+.casadas .extra,.origens{display:flex; gap:.6rem; flex-wrap:wrap}
+.casadas .extra{grid-column:1/-1; justify-content:space-between}
+.lista-destinos,.lista-dicas{display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.lista-destinos li,.lista-dicas li,.exterior{padding:1rem}
+.lista-destinos li > span,.lista-dicas li > span{display:block; color:var(--sec)}
+.para-onde .lista-destinos li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .75rem; align-items:baseline}
+.para-onde .lista-destinos a{font-weight:650}
+.para-onde .lista-destinos li > span{grid-column:1/-1; font-size:.9rem}
+.para-onde .lista-destinos li > .preco-destino{grid-column:2; grid-row:1; font-size:.84rem; white-space:nowrap}
+.preco-destino b{font-size:1.15rem; color:var(--tinta); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+/* Preço em reais (03/12/2026): embaixo dos pontos, discreto (o preço principal continua o de pontos). */
+.reais{display:block; font-size:.82rem; color:var(--sec); font-weight:500; letter-spacing:0; font-variant-numeric:tabular-nums}
+.preco .reais{font-size:.9rem; margin-top:.1rem}
+.lista-destinos li > .reais-destino{font-size:.86rem}
+.reais-destino b{color:var(--tinta); font-variant-numeric:tabular-nums}
+.rodape{border-top:1px solid var(--borda); padding-block:var(--s2) var(--s6); overflow-wrap:anywhere}
+.exterior{align-self:start; margin:1.4rem 0}
+.exterior h2{margin:0; font-size:1.25rem}
+.exterior p{margin:.2rem 0 .45rem; font-size:.875rem; color:var(--sec)}
+.exterior a{display:flex; min-height:48px; align-items:center; justify-content:space-between; gap:.5rem; text-decoration:none; font-size:.91rem}
+.exterior a:hover{text-decoration:underline}
+.exterior strong{font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--tinta)}
+@media (min-width:72rem){
+  .destaques:has(.exterior){display:grid; grid-template-columns:minmax(0,1fr) 16rem; gap:0 1.25rem}
+  .destaques > *{grid-column:1/-1}
+  .destaques > .grupo:first-child{grid-column:1}
+  .destaques > .exterior{grid-column:2; grid-row:1}
+  main:has([data-ativos]:not(:empty)) .destaques{display:block}
+}
+main:has([data-ativos]:not(:empty)) :is(.exterior,.bilhete,.ir-ext),html[data-consulta] .bilhete{display:none}
+main:has([data-ativos]:not(:empty)) .capa,html[data-consulta] .capa{grid-template:"texto" "busca" / 1fr}
+.ir-ext{font-size:.875rem; margin-inline-start:auto}
+.resumo-busca{display:flex; gap:.4rem; flex-wrap:wrap}
+@media (max-width:48rem){
+  .cabecalho{display:block}
+  .marca{min-height:2.85rem; width:max-content}
+  .marca svg{height:2.45rem}
+  .menu{margin-inline:-.35rem; padding:0 .1rem .25rem}
+  .menu a{padding-inline:.64rem; font-size:.87rem}
+  .capa{grid-template-columns:minmax(0,1fr); grid-template-areas:"texto" "busca" "bilhete"; gap:1rem}
+  .apresentacao h1{font-size:clamp(2.1rem,7.8vw,3.4rem)}
+  .apresentacao h1 em{display:inline}
+  .apresentacao .intro,.atualizado{margin:.28rem 0 0}
+  .principais,.campos{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem}
+  .face{min-height:0; padding:.65rem 1rem}
+  .face h2{margin:.15rem 0}
+  .canhoto{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.45rem; padding:.5rem 1rem}
+  .principais button{padding-inline:.45rem}
+  .principais select{text-overflow:ellipsis}
+  .globo{width:8.6rem; right:-.8rem; top:-1.15rem}
+  .arco{width:9.5rem; height:2.6rem; right:-.9rem}
+
+}
+@media (max-width:54rem){
+  .tabela{background:transparent; border:0}
+  .tabela table,.tabela tbody{display:block}
+  .tabela thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .tabela tbody tr{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); margin:.55rem 0; gap:.35rem .5rem; padding:.75rem; border:1px solid var(--borda); border-radius:.8rem; background:var(--papel)}
+  .tabela td.pontos{white-space:normal}
+  .tabela td{border:0; padding:0; min-width:0; align-content:center}
+  .tabela .pontos b{font-size:1.3rem}
+  .tabela td[data-rotulo="Rota"],.tabela td[data-rotulo="Destino"],.tabela td[data-rotulo="Tipo"],.tabela td:last-child{text-align:end}
+  .tabela td:has(.visto),.tabela td:last-child{border-top:1px solid var(--borda); padding-top:.25rem}
+  .tabela tr:hover td,.tabela tr:focus-within td{background:transparent}
+}
+@media (prefers-reduced-motion:reduce){html,.menu{scroll-behavior:auto} }
+@media (forced-colors:active){:focus-visible{outline-color:Highlight} .menu a[aria-current]{outline:1px solid Highlight} .filtros select,.cal-duracao select{appearance:auto} }
+
+/* Ajustes do Seu Voo sobre o Atlas (03/12/2026): todos os filtros à vista (o painel não minimiza), páginas internas,
+   feriados e fins de semana em tabela, perguntas, artigos e rodapé. */
+.atualizado{display:flex; align-items:center; gap:.45rem}
+.barra-rodape .campos{flex:1; margin-top:0}
+.barra-rodape [data-limpar]{align-self:end}
+.capa.sem-bilhete{grid-template-columns:minmax(0,1fr); grid-template-areas:"texto" "busca"}
+.capa:not(.inicio) .apresentacao h1,main > h1{font-size:clamp(2rem,3.6vw,3.1rem); line-height:1.04}
+.capa:not(.inicio) .apresentacao h1 em{font-size:1em}
+.face h2 a{color:inherit; text-decoration:none}
+.face h2 a:hover{text-decoration:underline}
+.face :focus-visible{outline-color:#ffce70}
+.tabela .detalhe{display:block; text-align:start; font-size:.8rem}
+.detalhe span{display:block}
+.detalhe span time{display:inline}
+.pontos .selo{margin-inline-start:.35rem}
+.atalhos,.mais{margin-top:1rem}
+.mais{font-weight:650}
+.exterior .todos{margin:.4rem 0 0}
+.exterior .todos a{display:inline-flex; min-height:44px}
+.faq,article{max-width:72ch}
+.faq p{margin-top:.5rem}
+.rodape .links a,.conferir a{white-space:nowrap}
+.janela .conferir{margin-top:1rem}
+@media (max-width:48rem){
+  .capa.sem-bilhete{grid-template-areas:"texto" "busca"}
+  .barra-rodape{flex-wrap:wrap}
+  .barra-rodape .campos{flex-basis:100%}
+  .barra-rodape [data-limpar]{margin-inline-start:auto}
+}
+
+/* Ajustes da avaliação do ChatGPT (03/12/2026): a oferta do bilhete marcada na lista, os dois links dos trechos e o
+   atalho "Ver internacionais" com área de toque de botão (44 px), nos dois temas. */
+.tabela tr:target td{background:var(--amarelo)}
+.trechos{display:flex; flex-wrap:wrap; gap:0 .9rem}
+.ir-ext{display:inline-flex; align-items:center; min-height:44px; padding-inline:.85rem; border:1px solid var(--borda); border-radius:2rem; background:var(--papel); font-weight:650; text-decoration:none}
+.ir-ext:hover{text-decoration:underline}
+@media (max-width:54rem){
+  .tabela tbody tr:target{outline:2px solid var(--acao); outline-offset:2px; background:var(--amarelo)}
+  .tabela tbody tr:target td{background:transparent}
+  .trechos{justify-content:end}
+}
+
+/* Novas em páginas (avaliação do ChatGPT, etapa 3, 03/12/2026): "1 2 3 … Próxima" com área de toque de 44 px; a
+   página atual no azul do botão de busca, nos dois temas. */
+.paginas{margin-top:1rem}
+.paginas p{margin:0 0 .5rem; font-size:.875rem; color:var(--sec)}
+.paginas ul{display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none}
+.paginas li{display:flex; align-items:center; justify-content:center; min-width:1.25rem; color:var(--sec)}
+.paginas a{display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; box-sizing:border-box; padding-inline:.75rem; border:1px solid var(--borda); border-radius:var(--raio-p); background:var(--papel); font-weight:650; text-decoration:none}
+.paginas a:hover{text-decoration:underline}
+.paginas a[aria-current]{color:var(--inverso); background:var(--acao); border-color:var(--acao)}
+
+/* Menu fixo ao rolar (pedido do usuário, 03/12/2026: "deixa o menu do site congelado"). No celular fica só a linha do
+   menu (o logo sobe com a página). scroll-padding: a linha do bilhete (#destaque), as âncoras e o que o teclado
+   alcança param abaixo do menu, sem ficar cobertos (avaliação do ChatGPT: cabeçalho fixo sem cobrir o foco). */
+.topo{position:sticky; top:0; z-index:5}
+html{scroll-padding-top:5.5rem}
+@media (max-width:48rem){
+  .topo{top:-4.1rem}  /* a altura do logo com o espaço em volta (abaixo): só o menu fica preso */
+  html{scroll-padding-top:4rem}
+}
+
+/* Menu com bordas quadradas (pedido do usuário, 03/12/2026: "mais bonito com bordas quadradas, principalmente no
+   mobile"). Abas retas: a atual com fundo claro e barra azul embaixo. No celular, uma faixa de ponta a ponta com as
+   abas separadas por linhas (rola para o lado), que fica presa no topo. */
+.menu a{border-radius:0}
+.menu a:hover{color:var(--acao); background:var(--lavado); text-decoration:none}
+.menu a[aria-current]{border-radius:0; box-shadow:inset 0 -3px 0 var(--acao)}
+@media (max-width:48rem){
+  .menu{gap:0; margin-inline:calc(-1 * clamp(1rem,4vw,3.5rem)); padding:0; border-top:1px solid var(--borda)}
+  .menu a{min-height:46px; padding-inline:.95rem; border-inline-end:1px solid var(--borda)}
+  /* Mais espaço entre o logo e o menu (pedido do usuário, 03/12/2026): .5 + 2,85 + .75 = 4,1rem (o top do .topo). */
+  .cabecalho{padding-top:.5rem}
+  .marca{margin-bottom:.75rem}
+}
+
+/* "Instale o app Seu Voo" (03/12/2026): cartão fixo embaixo, que não empurra a página (o site.js cria e mostra). */
+.instalar{position:fixed; z-index:8; right:1rem; bottom:1rem; width:min(27rem,calc(100% - 2rem)); padding:.7rem .8rem; color:var(--tinta); background:var(--papel); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:0 12px 32px -14px rgb(15 32 75 / .45)}
+.instalar-linha{display:flex; align-items:center; gap:.7rem}
+.instalar img{flex:none; display:block; width:2.5rem; height:2.5rem; border-radius:.6rem}
+.instalar-texto{flex:1; min-width:0; margin:0; display:grid; line-height:1.25}
+.instalar-texto strong{font-size:.95rem}
+.instalar-texto small{color:var(--sec); font-size:.8rem}
+.instalar .instalar-botao{flex:none; color:var(--inverso); background:var(--acao); border-color:var(--acao)}
+.instalar .instalar-fechar{flex:none; width:44px; padding:0; color:var(--sec); background:none; border-color:transparent; font-size:1.5rem; font-weight:400; line-height:1}
+.instalar-iphone{margin:.6rem 0 0; color:var(--sec); font-size:.875rem}
+@media (max-width:48rem){.instalar{right:.5rem; bottom:.5rem; width:calc(100% - 1rem)}}
+@media print{.instalar{display:none}}
+
+/* Calendário de menor preço (avaliação do ChatGPT, etapa 4, 03/12/2026): um quadro por mês, lado a lado (rola para o
+   lado; no celular, um mês por vez), com o menor preço de cada data de partida. Verde: o menor preço e as datas entre
+   as mais baratas (o terço das datas, por preço), nos dois temas; o preço continua escrito (a cor só ajuda). O site.js troca os
+   dias com oferta por botões (44 px de largura no celular) que mostram as opções da data embaixo. */
+.calendario{margin-block:1.4rem 2.2rem; min-width:0}
+.calendario > h2{margin:0 0 .4rem}
+.calendario > .intro{margin:0 0 .8rem; max-width:72ch; font-size:.92rem}
+.cal-controles{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:end; margin-bottom:.8rem}
+.cal-modo{display:inline-flex; margin:0; padding:0; border:1px solid var(--controle); border-radius:var(--raio-p); overflow:hidden; background:var(--papel)}
+.cal-modo label{position:relative; display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; cursor:pointer; color:var(--sec); font-size:.92rem; font-weight:650}
+.cal-modo label+label{border-left:1px solid var(--controle)}
+.cal-modo input{position:absolute; opacity:0; inset:0; margin:0; cursor:pointer}
+.cal-modo label:has(:checked){color:var(--inverso); background:var(--acao)}
+.cal-modo label:has(:focus-visible){outline:3px solid var(--foco); outline-offset:-3px}
+.cal-duracao{display:grid; gap:.23rem; color:var(--sec); font-size:.84rem; font-weight:650}
+.cal-meses{display:flex; gap:.4rem; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; padding-bottom:.3rem; margin-bottom:.5rem}
+.cal-meses a{flex:none; display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:0 .8rem; border:1px solid var(--borda); border-radius:var(--raio-p); background:var(--papel); font-size:.88rem; font-weight:650; text-decoration:none}
+.cal-meses a:hover{text-decoration:underline}
+.cal-meses b{color:var(--tinta); font-weight:650; font-variant-numeric:tabular-nums}
+.cal-meses a[aria-current]{color:var(--inverso); background:var(--acao); border-color:var(--acao)}
+.cal-meses a[aria-current] b{color:inherit}
+.cal-grade{position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:min(100%,23rem); gap:1rem; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:.5rem}
+.cal-quadro{scroll-snap-align:start; min-width:0; padding:.55rem .5rem .45rem; background:var(--papel); border:1px solid var(--borda); border-radius:var(--raio)}
+.cal-mes{width:100%; table-layout:fixed; border-spacing:3px}
+.cal-mes caption{text-align:left; padding:0 .25rem .35rem; font-weight:700; letter-spacing:-.02em}
+.cal-mes th{padding:0 0 .15rem; color:var(--sec); font-size:.72rem; font-weight:650; text-align:center}
+.cal-mes td{height:2.75rem; padding:0; border-radius:.45rem; text-align:center; vertical-align:top; font-variant-numeric:tabular-nums}
+.cal-n{display:block; padding-top:.18rem; color:var(--controle); font-size:.7rem; line-height:1.2}
+.cal-mes td.passou .cal-n{opacity:.55}
+.cal-mes td.tem{background:var(--lavado)}
+.cal-mes td.tem .cal-n{color:var(--sec)}
+.cal-mes td.tem b{display:block; padding-inline:1px; color:var(--tinta); font-size:.74rem; font-weight:700; letter-spacing:-.03em; line-height:1.25; white-space:nowrap}
+.cal-mes td.tem small{display:block; padding-bottom:.2rem; color:var(--sec); font-size:.66rem; line-height:1.2; white-space:nowrap}
+.cal-mes td.barato,.cal-mes td.menor,.cal-cor{background:var(--verde-claro)}
+.cal-mes td:is(.barato,.menor) b{color:var(--verde)}
+.cal-mes td.menor,.cal-cor.menor{box-shadow:inset 0 0 0 2px var(--verde)}
+.cal-mes td.escolhido{box-shadow:inset 0 0 0 3px var(--acao)}
+.cal-mes td > button{display:block; width:100%; height:100%; min-height:2.75rem; padding:0; color:inherit; background:none; border:0; border-radius:inherit; font:inherit; cursor:pointer}
+.cal-mes td > button:hover{box-shadow:inset 0 0 0 2px var(--acao)}
+.cal-mes td > button:focus-visible{outline-offset:-3px}
+.cal-legenda{display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; margin:.4rem 0 0; color:var(--sec); font-size:.82rem}
+.cal-legenda span:not(.cal-cor){display:inline-flex; align-items:center; gap:.35rem}
+.cal-cor{display:inline-block; width:.95rem; height:.95rem; border-radius:.25rem}
+.cal-detalhe{margin-top:.8rem; padding:.85rem 1rem; background:var(--papel); border:1px solid var(--borda); border-left:4px solid var(--acao); border-radius:var(--raio-p)}
+.cal-detalhe h3{margin:0 0 .35rem; font-size:1.05rem; letter-spacing:-.02em}
+.cal-detalhe ul{margin:0; padding:0; list-style:none}
+.cal-detalhe li{display:flex; flex-wrap:wrap; align-items:center; gap:.1rem .9rem; padding:.4rem 0}
+.cal-detalhe li+li{border-top:1px solid var(--borda)}
+.cal-detalhe .total{font-variant-numeric:tabular-nums}
+.cal-detalhe .total b{font-size:1.15rem; letter-spacing:-.04em}
+.cal-detalhe .visto{font-size:.82rem}
+.cal-detalhe p{margin:.45rem 0 0; font-size:.9rem}
+.cal-detalhe p a{display:inline-flex; align-items:center; min-height:44px; font-weight:650}
+@media (min-width:48.01rem){.cal-grade{grid-auto-columns:calc((100% - 1rem) / 2)}}  /* 2 meses inteiros por vez */
+@media (min-width:72rem){.cal-grade{grid-auto-columns:calc((100% - 2rem) / 3)}}  /* 3 meses */
+@media (max-width:48rem){
+  .cal-grade{gap:.75rem}
+  .cal-mes{border-spacing:2px}
+  .cal-mes td.tem b{font-size:.7rem; letter-spacing:-.04em}
+}
+@media (forced-colors:active){.cal-mes td.tem{outline:1px solid CanvasText} .cal-mes td.escolhido{outline:3px solid Highlight}}
+
+/* Histórico de pontos por rota (etapa 5 da avaliação do ChatGPT, 04/12/2026): o quadro da página de cada destino
+   (agora, habitual, menor visto e dias, por rota). No celular, cada rota vira um cartão com o nome de cada número. A
+   linha "habitual 10.000 · 6 dias" embaixo dos pontos usa o .detalhe das listas. */
+.historico-rotas{margin-block:2rem}
+.historico-rotas > .intro{max-width:72ch; font-size:.92rem}
+.historico{border:1px solid var(--borda); border-radius:var(--raio); background:var(--papel)}
+.historico table{width:100%; border-spacing:0}
+.historico :is(td,th){text-align:left; padding:.6rem .75rem; font-variant-numeric:tabular-nums}
+.historico th{background:var(--lavado); font-size:.82rem; color:var(--sec)}
+.historico th:first-child{border-start-start-radius:var(--raio)}
+.historico th:last-child{border-start-end-radius:var(--raio)}
+.historico td{border-top:1px solid var(--borda); font-size:.92rem}
+.historico td small{display:block; color:var(--sec); font-size:.8rem}
+.historico td b{font-size:1.02rem; letter-spacing:-.02em}
+.historico .selo{margin-inline-start:.35rem}
+.pontos .habitual.detalhe{color:var(--verde)}
+@media (max-width:54rem){
+  .historico{background:transparent; border:0}
+  .historico table,.historico tbody{display:block}
+  .historico thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .historico tbody tr{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .75rem; margin:.55rem 0; padding:.75rem; border:1px solid var(--borda); border-radius:.8rem; background:var(--papel)}
+  .historico td{border:0; padding:0; min-width:0}
+  .historico td:first-child{grid-column:1/-1; padding-bottom:.35rem; border-bottom:1px solid var(--borda)}
+  .historico td:not(:first-child)::before{content:attr(data-rotulo); content:attr(data-rotulo) / ""; display:block; color:var(--sec); font-size:.75rem; font-weight:650}
+}
+
+/* Compartilhar a busca (etapa 5 da avaliação do ChatGPT, 04/12/2026): o botão ao lado do número de opções, do mesmo
+   jeito do "Ver internacionais" (44 px de toque); sem JavaScript, fica escondido. */
+.resumo-busca{align-items:center}
+.compartilhar{display:inline-flex; align-items:center; min-height:44px; margin-inline-start:auto; padding-inline:.85rem; border-radius:2rem; font-size:.875rem}
+.compartilhar + .ir-ext{margin-inline-start:0}
+
+/* Alertas no celular (04/12/2026): a página /alertas/ (alertas.js) e o "Me avise neste celular" das buscas, ao lado do
+   "Compartilhar busca" (o site.js o mostra), e o "Me avise quando aparecer" dos destinos sem oferta agora. */
+:root{--sino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.6A6.2 6.2 0 0 0 5.8 10.4v4.3L4 17.4a1 1 0 0 0 .84 1.55h14.32A1 1 0 0 0 20 17.4l-1.8-2.7v-4.3a6.2 6.2 0 0 0-4.6-6v-.6A1.6 1.6 0 0 0 12 2.2Zm-2.6 17.8a2.7 2.7 0 0 0 5.2 0Z'/%3E%3C/svg%3E")}
+.me-avise{display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding-inline:.85rem; border:1px solid var(--borda); border-radius:2rem; background:var(--papel); font-size:.875rem; font-weight:650; text-decoration:none}
+.me-avise::before{content:""; flex:none; width:1rem; height:1rem; background:currentColor; -webkit-mask:var(--sino) center/contain no-repeat; mask:var(--sino) center/contain no-repeat}
+.me-avise:hover{box-shadow:inset 0 0 0 1px currentColor}
+.me-avise + .ir-ext{margin-inline-start:0}
+.alertas{display:grid; gap:1.2rem; margin-block:1rem 1.8rem}
+.painel-alerta,.meus-alertas{min-width:0; padding:clamp(.9rem,1.7vw,1.35rem); background:var(--papel); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:var(--sombra)}
+.painel-alerta h2,.meus-alertas h2{font-size:1.28rem; margin:0 0 .75rem}
+.alerta-campos,.alerta-datas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; align-items:end}
+.alerta-datas{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:34rem; margin-top:.75rem}
+.alerta-form label{display:grid; min-width:0; gap:.23rem; color:var(--sec); font-size:.84rem; font-weight:650}
+.alerta-form :is(select,input){min-width:0; width:100%; font-size:1rem; font-weight:500; color:var(--tinta); background-color:var(--papel); border:1px solid var(--controle); border-radius:var(--raio-p); padding:.42rem .64rem}
+.alerta-form select{appearance:none; padding-right:1.8rem; text-overflow:ellipsis; background-image:linear-gradient(45deg,transparent 50%,var(--sec) 50%),linear-gradient(135deg,var(--sec) 50%,transparent 50%); background-position:right .91rem center,right .66rem center; background-size:.26rem .26rem; background-repeat:no-repeat}
+.alerta-agora{margin:.85rem 0 0; font-size:.92rem; max-width:72ch}
+.alerta-agora:empty{display:none}
+.alerta-botoes{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.9rem 0 0}
+.alerta-situacao:not(:empty){margin-top:.85rem; padding:.6rem .9rem; border-radius:var(--raio-p); background:var(--lavado); color:var(--tinta); max-width:72ch}
+.alerta-situacao[data-tipo="erro"]{background:var(--amarelo); color:var(--alerta)}
+.alerta-situacao[data-tipo="ok"]{background:var(--verde-claro); color:var(--verde)}
+.alerta-iphone{margin:0 0 1rem; padding:.7rem 1rem; border-radius:var(--raio-p); background:var(--lavado); max-width:72ch}
+.alerta-iphone p,.alerta-iphone ol{margin:.3rem 0}
+.alerta-iphone ol{padding-inline-start:1.3rem}
+.lista-alertas{list-style:none; margin:0; padding:0; display:grid; gap:.75rem}
+.alerta-item{min-width:0; padding:.8rem .9rem; border:1px solid var(--borda); border-radius:.8rem}
+.alerta-item p{margin:0}
+.alerta-rota{font-weight:700; overflow-wrap:anywhere}
+.alerta-regra,.alerta-estado{color:var(--sec); font-size:.9rem}
+.alerta-estado.ativo{color:var(--verde)}
+.alerta-item .alerta-botoes{gap:.45rem; margin-top:.6rem}
+.alerta-item .alerta-botoes :is(button,.botao){padding-inline:.7rem; font-size:.875rem}
+.alerta-acoes{display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0 0}
+button.perigo{color:var(--perigo)}
+.passos{max-width:72ch; padding-inline-start:1.3rem}
+.passos li{margin:.3rem 0}
+@media (max-width:48rem){
+  .alerta-campos{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem}
+  .alerta-campos > label:nth-child(-n+2){grid-column:1/-1}  /* De e Para inteiros: o nome do aeroporto não corta */
+  .alerta-datas{gap:.55rem}
+}
